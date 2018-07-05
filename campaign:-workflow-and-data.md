@@ -25,46 +25,33 @@ Returns one object for every site analyzed, i.e:
 "name": "Zählstelle Maybachufer Richtung Osten / Westen"
 ```
 
-### All the Google evidences
-`GET https://kreuzberg.google.tracking.exposed/api/v1/google/krgotrex`
+### All the trackers evidences (Google is here)
 
-Returns one object for every Google evidence per site tested, and one object marked as `target: true` for every site tested (it is helpful to spot a site with 0 evidences)
-```
-    {
-        "href": "http://www.goldberg-bar.de/", 
-        "requestTime": "2018-06-24T08:30:44.365Z", 
-        "target": true, 
-        "url": "http://www.goldberg-bar.de/"
-    }, 
-    {
-        "company": "Google", 
-        "href": "http://www.goldberg-bar.de/", 
-        "product": "Google Tag Manager", 
-        "requestTime": "2018-06-24T08:30:44.422Z", 
-        "url": "https://www.googletagmanager.com/gtm.js?id=GTM-5HJ84P"
-    }, 
-```
-
-### All the trackers evidences
 `GET https://kreuzberg.google.tracking.exposed/api/v1/results/krgotrex`
 
-It return one object per site tested. It report all the **companies** detected, all the **unrecognized** third-parties, and all the **cookies**
+![API format](https://user-images.githubusercontent.com/89555/42320054-3fde9128-8054-11e8-901a-2a30b2a1f6e6.png)
+
+It return one object per site tested. It report all the **companies** detected, all the **unrecognized** third-parties, all the google **services** recognized (by this attribution) and all the **cookies**
 ```
     {
-        "_id": "5b318b301591b35851847c2a", 
+        "_id": "5b3dfabf176b14176f0a5afc", 
         "campaign": "krgotrex", 
         "companies": [
-            "Lockerz"
+            "Google"
         ], 
-        "cookies": [
-            "addtoany.com", 
-            "addtoany.com", 
-            "addtoany.com"
-        ], 
-        "href": "http://sdw-neukoelln.de", 
-        "id": "dd6b0f58b91f46a9bc0ef87b0853b0e72560f671", 
-        "javascripts": 2, 
-        "requestTime": "2018-06-24T08:30:44.603Z", 
+        "cookies": [], 
+        "googles": {
+            "Google Analytics": 2, 
+            "Google DoubleClick": 1, 
+            "Google Fonts": 4
+        }, 
+        "href": "http://katiesbluecat.de/", 
+        "id": "745cb26248491b8ceeb96a01fbb44891e6eed5c2", 
+        "javascripts": 16, 
+        "requestTime": "2018-06-24T08:26:45.547Z", 
         "unrecognized": []
     }, 
+
 ```
+
+In this campaign, the usage of cookies, unrecognized and non-Google companies might be ignored, but otherwise they are available.
