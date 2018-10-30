@@ -1,6 +1,6 @@
 # The website
 
-https://kreuzberg.google.tracking.exposed is supposed to be replicated in other town, like: https://asgard.google.tracking.exposed. In this wiki you can find documented some of the technology used.
+https://kreuzberg.google.tracking.exposed is supposed to be replicated in other town, like: https://**asgard**.google.tracking.exposed. In this wiki you can find documented some of the technology used.
 
 ### On Kreuzberg
 
