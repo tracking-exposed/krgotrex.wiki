@@ -90,7 +90,41 @@ The `site` is the URL which would be analyzed and the `lat` `lon` represent the 
 
 ### Side effect
 
-The last command writes in mongodb of the [invi.sible.link framework](https://invi.sible.link/final-report), and schedule if the proper software are running, it would do the analysis. Check some of the documentation 
+The last command writes in mongodb of the [invi.sible.link framework](https://invi.sible.link/final-report), and schedule if the proper software are running.
+
+### Opportuninstic push
+
+This is the command which I'm keeping in crontab, so every time a new website get registered among the 'sites', it is legit analyze it
+
+	$ DEBUG=* bin/queueOPush.js --campaign krgotrex --kind basic    
+	  bin:queueOPush Welcome to the queue opportunistic pusher +0ms
+	  bin:queueOPush - campaign is set as krgotrex +4ms
+	  bin:queueOPush First step: looking in `sites` table +1ms
+	  bin:queueOPush SORRY! in this moment option [basic] is hardcoded, fix the code below +0ms
+	  lib:mongo:read read in sites by {"campaign":"krgotrex"} sort by {} got 74 results +77ms
+	  bin:queueOPush 74 sites appears to need be analyzed +16ms
+	  bin:queueOPush Statistics: {
+	  "krgotrex": 74
+	} +1ms
+	  lib:mongo:read read in promises2 by {"id":"a6f1d54ac9e1bdc663a30c3786104afc367fffbb"} sort by {} got 0 results +43ms
+	  [...]
+	  lib:mongo:read read in promises2 by {"id":"44c8f2de5abd4ab2e7c920fc2eec4e2518f0fdff"} sort by {} got 0 results +6ms
+	  lib:mongo writeMany done: in promises2 74 objects +24ms
+	  lib:queue added [krgotrex] 74 promises  +0ms
+	  lib:queue 74 object, a random obj is {
+	  "kind": "basic",
+	  "start": "2018-11-08T00:00:00.000Z",
+	  "id": "5a277bb8b2b4771e5663713c3318967ed3e858f6",
+	  "href": "http://www.kauzundkiebitz.de",
+	  "campaign": "krgotrex",
+	  "when": "2018-11-08T13:53:00.000Z",
+	  "description": "Reuterstraße pub Kauz & Kiebitz",
+	  "rank": 25,
+	  "siteId": "61289bb788afa071f3ffb9e39bf79195aabde10a",
+	  "subjectId": "d706f5425e1064dcb2ce3dbea3905bb3733dce76",
+	  "testId": "4069979c6c871c97ada3865a420a348223a05b1b",
+	  "_id": "5be43fd90eb24515d93031ff"
+	} +1ms
 
 # And this build:
 
