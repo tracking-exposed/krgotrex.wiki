@@ -126,6 +126,10 @@ This is the command which I'm keeping in crontab, so every time a new website ge
 	  "_id": "5be43fd90eb24515d93031ff"
 	} +1ms
 
+## and after the analysis is completed
+
+    DEBUG=* bin/computeResults.js --campaign krgotrex
+
 # And this build:
 
 A system which query periodically OpenStreetMap, and fetch website from an area.
