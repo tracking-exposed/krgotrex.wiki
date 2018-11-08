@@ -88,9 +88,9 @@ And the .json file matter for us:
 ```
 The `site` is the URL which would be analyzed and the `lat` `lon` represent the marked in the map.
 
-### site effect
+### Side effect
 
-The last command, also add in mongodb of the [invi.sible.link framework](https://invi.sible.link/final-report), and schedule if the proper software are running, it would do the analysis. Check some of the documentation 
+The last command writes in mongodb of the [invi.sible.link framework](https://invi.sible.link/final-report), and schedule if the proper software are running, it would do the analysis. Check some of the documentation 
 
 # And this build:
 
